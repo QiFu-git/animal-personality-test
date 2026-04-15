@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>灵魂动物觉醒 - 森林之旅</title>
+    <style>
+        /* ==================== 基础样式 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #2C1810 0%, #4A3020 50%, #1A0F0A 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            min-width: 320px;
+            background: linear-gradient(135deg, #3D2817 0%, #2A1A0F 100%);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 200, 100, 0.1);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(255, 200, 100, 0.2);
+        }
+
+        /* ==================== 页面视图 ==================== */
+        .view {
+            display: none;
+            padding: 40px 30px;
+            min-height: 600px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== 封面页样式 ==================== */
+        .cover-view {
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .cover-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FFD4A3;
+            margin-bottom: 16px;
+            line-height: 1.4;
+            text-shadow: 0 2px 10px rgba(255, 200, 100, 0.3);
+        }
+
+        .cover-subtitle {
+            font-size: 16px;
+            color: #C4A574;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .animal-illustration {
+            font-size: 80px;
+            margin: 40px 0;
+            line-height: 1.2;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 200, 100, 0.4));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #D4A574 0%, #B8860B 100%);
+            color: #1A0F0A;
+            border: none;
+            padding: 16px 48px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.6);
+        }
+
+        .start-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ==================== 答题页样式 ==================== */
+        .quiz-view {
+            padding: 30px 25px;
+        }
+
+        .quiz-header {
+            margin-bottom: 30px;
+        }
+
+        .chapter-title {
+            font-size: 14px;
+            color: #D4A574;
+            text-align: center;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4A574 0%, #FFD4A3 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #C4A574;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #C4A574;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(212, 165, 116, 0.2);
+            color: #FFD4A3;
+        }
+
+        .back-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .scenario-text {
+            font-size: 14px;
+            color: #C4A574;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 3px solid #D4A574;
+            font-style: italic;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #FFD4A3;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 80px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            padding: 16px 20px;
+            font-size: 16px;
+            color: #E8D4B8;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            border-color: #D4A574;
+            background: rgba(212, 165, 116, 0.15);
+            transform: translateX(5px);
+        }
+
+        .option-btn:active {
+            transform: translateX(2px);
+        }
+
+        .option-btn.selected {
+            border-color: #FFD4A3;
+            background: rgba(212, 165, 116, 0.25);
+            box-shadow: 0 0 15px rgba(255, 212, 163, 0.3);
+        }
+
+        /* ==================== 视觉选择题样式 ==================== */
+        .visual-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .visual-option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            padding: 30px 20px;
+            font-size: 40px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .visual-option-btn:hover {
+            border-color: #D4A574;
+            background: rgba(212, 165, 116, 0.15);
+            transform: scale(1.05);
+        }
+
+        .visual-option-btn.selected {
+            border-color: #FFD4A3;
+            background: rgba(212, 165, 116, 0.25);
+            box-shadow: 0 0 20px rgba(255, 212, 163, 0.4);
+        }
+
+        /* ==================== 结果页样式 ==================== */
+        .result-view {
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .result-emoji {
+            font-size: 120px;
+            margin-bottom: 20px;
+            animation: resultBounce 1s ease;
+            filter: drop-shadow(0 0 30px rgba(255, 200, 100, 0.5));
+        }
+
+        @keyframes resultBounce {
+            0% { transform: scale(0) rotate(-180deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .result-name {
+            font-size: 36px;
+            font-weight: 700;
+            color: #FFD4A3;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(255, 200, 100, 0.3);
+        }
+
+        .result-name-en {
+            font-size: 18px;
+            color: #C4A574;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .result-story {
+            font-size: 16px;
+            color: #E8D4B8;
+            line-height: 1.8;
+            padding: 20px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border-left: 4px solid #D4A574;
+            text-align: left;
+        }
+
+        .traits-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .trait-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .trait-label {
+            font-size: 12px;
+            color: #C4A574;
+            margin-bottom: 6px;
+        }
+
+        .trait-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .trait-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4A574 0%, #FFD4A3 100%);
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .trait-value {
+            font-size: 14px;
+            color: #FFD4A3;
+            font-weight: 600;
+        }
+
+        .wisdom-quote {
+            font-size: 14px;
+            color: #C4A574;
+            font-style: italic;
+            padding: 15px;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .result-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 20px;
+        }
+
+        .retry-btn {
+            background: linear-gradient(135deg, #D4A574 0%, #B8860B 100%);
+            color: #1A0F0A;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.6);
+        }
+
+        .share-btn {
+            background: transparent;
+            color: #D4A574;
+            border: 2px solid #D4A574;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            background: rgba(212, 165, 116, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== 飘落动画 ==================== */
+        .falling-emoji {
+            position: fixed;
+            font-size: 30px;
+            animation: fall 3s linear forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== 提示框 ==================== */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 15, 10, 0.95);
+            color: #FFD4A3;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            z-index: 2000;
+            animation: toastIn 0.3s ease;
+            border: 2px solid #D4A574;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* ==================== 响应式调整 ==================== */
+        @media (max-width: 400px) {
+            .cover-title {
+                font-size: 26px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .result-emoji {
+                font-size: 100px;
+            }
+            .result-name {
+                font-size: 30px;
+            }
+            .visual-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 封面页 -->
+        <div class="view cover-view active" id="coverView">
+            <h1 class="cover-title">灵魂动物觉醒</h1>
+            <p class="cover-subtitle">在神秘森林边缘醒来，月光洒下<br>你正逐渐变成一种动物……</p>
+            <div class="animal-illustration">
+                🌙 🦊 🐺 🦉 🌲
+            </div>
+            <button class="start-btn" onclick="startQuiz()">进入森林</button>
+        </div>
+
+        <!-- 答题页 -->
+        <div class="view quiz-view" id="quizView">
+            <button class="back-btn" id="backBtn" onclick="goBack()">←</button>
+            <div class="quiz-header">
+                <div class="chapter-title" id="chapterTitle">第一章：觉醒</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">1 / 12</div>
+            </div>
+            <div class="scenario-text" id="scenarioText"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options-container" id="optionsContainer"></div>
+        </div>
+
+        <!-- 结果页 -->
+        <div class="view result-view" id="resultView">
+            <div class="result-emoji" id="resultEmoji"></div>
+            <h2 class="result-name" id="resultName"></h2>
+            <p class="result-name-en" id="resultNameEn"></p>
+            <div class="result-story" id="resultStory"></div>
+            <div class="traits-container" id="traitsContainer"></div>
+            <div class="wisdom-quote" id="wisdomQuote"></div>
+            <div class="result-buttons">
+                <button class="retry-btn" onclick="retryQuiz()">重新觉醒</button>
+                <button class="share-btn" onclick="shareResult()">分享结局</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 特质系统 ====================
+        // 四个隐藏特质：探索欲、共情力、勇气值、独立度
+        let traits = {
+            exploration: 0,  // 探索欲
+            empathy: 0,      // 共情力
+            courage: 0,      // 勇气值
+            independence: 0  // 独立度
+        };
+
+        // ==================== 题库数据（叙事化改造）====================
+        // 每个选项增加对应特质值，不再给动物加分
+        const questions = [
+            {
+                chapter: "第一章：觉醒",
+                scenario: "月光穿透树冠，你从沉睡中醒来。远处传来朋友的呼唤声，那是你熟悉的声音。",
+                text: "你决定如何回应这声呼唤？",
+                options: [
+                    { text: "立刻循声奔去，心中充满期待", traits: { exploration: 2, courage: 1 } },
+                    { text: "慢慢起身，边走边观察四周", traits: { empathy: 1, independence: 2 } },
+                    { text: "静静等待，让声音再次传来", traits: { independence: 2, empathy: 1 } },
+                    { text: "转身走向相反方向，探索未知", traits: { independence: 3, exploration: 1 } }
+                ]
+            },
+            {
+                chapter: "第一章：觉醒",
+                scenario: "森林深处传来急促的钟声，似乎在倒计时。你的本能告诉你，必须在黎明前完成某件事。",
+                text: "面对这紧迫的使命，你选择？",
+                options: [
+                    { text: "全速前进，不达目的不罢休", traits: { courage: 3, exploration: 1 } },
+                    { text: "评估形势，选择最优路径", traits: { independence: 2, empathy: 1 } },
+                    { text: "寻找同伴，共同面对挑战", traits: { empathy: 2, courage: 1 } },
+                    { text: "相信自己的节奏，不被催促", traits: { independence: 3, exploration: 1 } }
+                ]
+            },
+            {
+                chapter: "第二章：试炼",
+                scenario: "你来到一片空地，发现其他觉醒者正在组建队伍。每个人都在寻找自己的位置。",
+                text: "你在这个集体中扮演什么角色？",
+                options: [
+                    { text: "主动站出来，引领大家前进", traits: { courage: 3, empathy: 1 } },
+                    { text: "默默承担重要任务，不求关注", traits: { independence: 2, empathy: 2 } },
+                    { text: "在关键时刻提出关键建议", traits: { exploration: 2, independence: 1 } },
+                    { text: "保持独立，随时准备单独行动", traits: { independence: 3, courage: 1 } }
+                ]
+            },
+            {
+                chapter: "第二章：试炼",
+                scenario: "森林向你展示了四种能量源泉，每一种都散发着不同的光芒。",
+                text: "凭直觉选择吸引你的能量：",
+                isVisual: true,
+                options: [
+                    { emoji: "🌊🌀", hint: "流动与深邃", traits: { exploration: 3, empathy: 1 } },
+                    { emoji: "🔥⚡", hint: "热情与力量", traits: { courage: 3, exploration: 1 } },
+                    { emoji: "🌿🍂", hint: "宁静与生长", traits: { empathy: 2, independence: 2 } },
+                    { emoji: "🌙✨", hint: "神秘与独立", traits: { independence: 3, exploration: 1 } }
+                ]
+            },
+            {
+                chapter: "第三章：抉择",
+                scenario: "前方出现一片从未有人涉足的迷雾森林，传说那里藏着最深的秘密。",
+                text: "面对这片未知领域，你？",
+                options: [
+                    { text: "毫不犹豫地踏入迷雾", traits: { exploration: 3, courage: 2 } },
+                    { text: "先在边缘观察，寻找规律", traits: { independence: 2, exploration: 2 } },
+                    { text: "邀请同伴一起探索", traits: { empathy: 2, courage: 1 } },
+                    { text: "寻找其他路径，绕过迷雾", traits: { independence: 2, empathy: 1 } }
+                ]
+            },
+            {
+                chapter: "第三章：抉择",
+                scenario: "一位长者出现在你面前，对你的选择提出了严厉的质疑。",
+                text: "面对批评，你的回应是？",
+                options: [
+                    { text: "虚心接受，反思自己的道路", traits: { empathy: 2, exploration: 1 } },
+                    { text: "平静解释自己的选择理由", traits: { independence: 2, courage: 1 } },
+                    { text: "用行动证明自己的正确", traits: { courage: 3, independence: 1 } },
+                    { text: "微笑致意，继续自己的旅程", traits: { independence: 3, empathy: 1 } }
+                ]
+            },
+            {
+                chapter: "第四章：归途",
+                scenario: "黎明将至，森林为你准备了最后的礼物——四种不同的归宿。",
+                text: "你向往哪种结局？",
+                options: [
+                    { text: "站在最高峰，被所有生命看见", traits: { courage: 2, exploration: 2 } },
+                    { text: "找到属于自己的隐秘角落", traits: { independence: 3, empathy: 1 } },
+                    { text: "与同伴们建立永恒的联结", traits: { empathy: 3, courage: 1 } },
+                    { text: "保持独特，即使不被理解", traits: { independence: 3, exploration: 2 } }
+                ]
+            },
+            {
+                chapter: "第四章：归途",
+                scenario: "夜空中的星辰向你展示四种命运轨迹，每一条都通向不同的灵魂形态。",
+                text: "选择你的星辰指引：",
+                isVisual: true,
+                options: [
+                    { emoji: "⭐💫", hint: "闪耀与引领", traits: { courage: 2, exploration: 2 } },
+                    { emoji: "🌑🌘", hint: "深邃与内省", traits: { independence: 3, empathy: 1 } },
+                    { emoji: "🌟✨", hint: "联结与温暖", traits: { empathy: 3, courage: 1 } },
+                    { emoji: "🌠🌌", hint: "独特与远行", traits: { exploration: 3, independence: 2 } }
+                ]
+            },
+            {
+                chapter: "第五章：觉醒",
+                scenario: "森林的低语告诉你，你正在接近最终的形态转化。",
+                text: "你感觉自己最接近哪种存在？",
+                options: [
+                    { text: "守护者——忠诚而热情", traits: { empathy: 3, courage: 2 } },
+                    { text: "独行者——自由而神秘", traits: { independence: 3, exploration: 1 } },
+                    { text: "探索者——好奇而灵动", traits: { exploration: 3, courage: 1 } },
+                    { text: "沉思者——安静而深邃", traits: { independence: 2, empathy: 2 } }
+                ]
+            },
+            {
+                chapter: "第五章：觉醒",
+                scenario: "你的内在力量正在凝聚，某种特质开始显现。",
+                text: "这股力量最接近？",
+                options: [
+                    { text: "坚定的执行力", traits: { courage: 3, independence: 1 } },
+                    { text: "深刻的共情力", traits: { empathy: 3, exploration: 1 } },
+                    { text: "无穷的创造力", traits: { exploration: 3, independence: 1 } },
+                    { text: "稳定的内心力量", traits: { independence: 3, empathy: 1 } }
+                ]
+            },
+            {
+                chapter: "第六章：归位",
+                scenario: "最后的考验来临——你与同伴产生了深刻的分歧。",
+                text: "你如何处理这段关系？",
+                options: [
+                    { text: "主动沟通，化解矛盾", traits: { empathy: 3, courage: 1 } },
+                    { text: "坚持立场，等待理解", traits: { independence: 2, courage: 2 } },
+                    { text: "给予时间，自然愈合", traits: { empathy: 2, independence: 1 } },
+                    { text: "尊重差异，各自前行", traits: { independence: 3, exploration: 1 } }
+                ]
+            },
+            {
+                chapter: "第六章：归位",
+                scenario: "黎明已至，森林即将揭示你的灵魂形态。最后的问题回荡在心间。",
+                text: "对你而言，生命最重要的是？",
+                options: [
+                    { text: "绽放的那一刻，被世界看见", traits: { courage: 2, exploration: 2 } },
+                    { text: "扎根的过程，内心的笃定", traits: { independence: 3, empathy: 1 } },
+                    { text: "与周围生命的深刻联结", traits: { empathy: 3, courage: 1 } },
+                    { text: "保持独特，即使孤独", traits: { independence: 3, exploration: 2 } }
+                ]
+            }
+        ];
+
+        // ==================== 动物结果数据（故事化改造）====================
+        const animals = {
+            '水豚': {
+                emoji: '🦫',
+                name: '水豚',
+                nameEn: 'Capybara',
+                story: '你在森林的温泉边找到了归宿。当其他动物匆忙奔波时，你选择在温水中静静漂浮。你的平静感染了每一个靠近的生命，他们发现，原来世界可以如此安宁。你不需要证明什么，你的存在本身就是一种治愈。在这片森林里，你成为了所有焦虑灵魂的避风港。',
+                wisdom: '森林箴言：真正的力量，是让周围的生命因你而安宁。',
+                traitMatch: { independence: 3, empathy: 2, exploration: 1, courage: 1 }
+            },
+            '蜜蜂': {
+                emoji: '🐝',
+                name: '蜜蜂',
+                nameEn: 'Bee',
+                story: '你化身为森林中最勤勉的守护者。每一朵花都记得你的拜访，每一滴蜜都凝结着你的心血。你不知疲倦地穿梭于花丛间，不是为了自己，而是为了让整个森林更加甜美。其他动物看着你忙碌的身影，终于明白了什么是真正的奉献。',
+                wisdom: '森林箴言：生命的意义，在于让世界因你的存在而更美好。',
+                traitMatch: { courage: 3, empathy: 2, exploration: 1, independence: 1 }
+            },
+            '猫': {
+                emoji: '🐱',
+                name: '猫',
+                nameEn: 'Cat',
+                story: '你成为了森林中最神秘的存在。你时而在阳光下慵懒地伸展，时而消失在月夜的阴影里。其他动物永远猜不透你的下一步，但当他们真正需要你时，你总会以最优雅的方式出现。你教会了森林：独立不是孤独，而是一种从容的艺术。',
+                wisdom: '森林箴言：自由不是随心所欲，而是忠于自己的节奏。',
+                traitMatch: { independence: 3, exploration: 2, courage: 1, empathy: 1 }
+            },
+            '猫头鹰': {
+                emoji: '🦉',
+                name: '猫头鹰',
+                nameEn: 'Owl',
+                story: '你选择了夜空作为你的王国。当森林沉睡时，你的眼睛却最为明亮。你在寂静中观察着一切，在孤独中思考着生命的真谛。黎明时分，你将智慧传递给那些准备好倾听的灵魂。你证明了，最深的洞察往往来自最静的时刻。',
+                wisdom: '森林箴言：真正的智慧，是在黑暗中看见光明。',
+                traitMatch: { independence: 3, exploration: 2, empathy: 1, courage: 1 }
+            },
+            '狐獴': {
+                emoji: '🦫',
+                name: '狐獴',
+                nameEn: 'Meerkat',
+                story: '你成为了森林的守望者。你总是第一个察觉危险的来临，用尖锐的叫声唤醒所有同伴。你从不独自逃生，而是确保每一个家人都安全后，才考虑自己。其他动物在你的守护下安然入睡，而你，永远保持着警惕的姿态。',
+                wisdom: '森林箴言：真正的勇敢，是把他人放在自己之前。',
+                traitMatch: { courage: 2, empathy: 3, exploration: 1, independence: 1 }
+            },
+            '树懒': {
+                emoji: '🦥',
+                name: '树懒',
+                nameEn: 'Sloth',
+                story: '你找到了森林中最慢的节奏，却发现了最快的智慧。当其他动物匆忙赶路时，你在一根树枝上慢慢移动，却看到了他们错过的所有风景。你用缓慢证明了：生命不是赛跑，而是一场需要细细品味的旅程。',
+                wisdom: '森林箴言：慢下来，才能看见真正重要的东西。',
+                traitMatch: { independence: 3, empathy: 1, exploration: 1, courage: 1 }
+            },
+            '章鱼': {
+                emoji: '🐙',
+                name: '章鱼',
+                nameEn: 'Octopus',
+                story: '你化身为森林中最灵活的变形者。你同时处理着八件不同的事务，每一只触手都独立而高效。你能在瞬间改变颜色，适应任何环境。其他动物惊叹于你的多面性，而你只是微笑：这就是生存的艺术。',
+                wisdom: '森林箴言：真正的能力，是同时拥抱所有的可能性。',
+                traitMatch: { exploration: 2, courage: 2, independence: 2, empathy: 1 }
+            },
+            '刺猬': {
+                emoji: '🦔',
+                name: '刺猬',
+                nameEn: 'Hedgehog',
+                story: '你披着满身尖刺，在森林中小心翼翼地前行。初次相遇，所有动物都保持着距离。但那些真正耐心接近你的，发现了你柔软的腹部和温暖的心。你教会了森林：防备不是拒绝，而是等待真正值得信任的灵魂。',
+                wisdom: '森林箴言：最坚硬的刺，往往守护着最柔软的心。',
+                traitMatch: { independence: 3, empathy: 2, courage: 1, exploration: 1 }
+            },
+            '狼': {
+                emoji: '🐺',
+                name: '狼',
+                nameEn: 'Wolf',
+                story: '你成为了森林中最强大的协作大师。你深知独自狩猎的力量，但更懂得群体冲锋的威力。你带领着你的族群，在月光下奔跑，每一次嚎叫都是对同伴的召唤。你证明了：真正的强者，是能让整个群体变强的人。',
+                wisdom: '森林箴言：一个人走得快，一群人走得远。',
+                traitMatch: { courage: 3, empathy: 2, exploration: 1, independence: 1 }
+            },
+            '孔雀': {
+                emoji: '🦚',
+                name: '孔雀',
+                nameEn: 'Peacock',
+                story: '你化身为森林中最耀眼的存在。每一次开屏，都是一场视觉的盛宴。你不掩饰自己对美的追求，也不在意他人的目光。你用华丽的羽毛告诉所有生命：展现自己不是虚荣，而是对生命最大的敬意。',
+                wisdom: '森林箴言：绽放是你的权利，被看见是你的使命。',
+                traitMatch: { courage: 2, exploration: 3, empathy: 1, independence: 1 }
+            },
+            '考拉': {
+                emoji: '🐨',
+                name: '考拉',
+                nameEn: 'Koala',
+                story: '你找到了一棵最舒适的桉树，紧紧抱住不放。你不需要改变世界，只需要这一个温暖的怀抱。其他动物在森林中奔波，而你选择在树间慢慢移动，寻找下一个可以依靠的支点。你教会了森林：需要依靠不是软弱，而是对温暖的勇敢追求。',
+                wisdom: '森林箴言：承认需要，是最大的勇气。',
+                traitMatch: { empathy: 3, independence: 1, exploration: 1, courage: 1 }
+            },
+            '海豚': {
+                emoji: '🐬',
+                name: '海豚',
+                nameEn: 'Dolphin',
+                story: '你化身为森林中最温暖的联结者。你主动接近每一个孤独的灵魂，用你的热情融化他们的防备。在你的陪伴下，没有谁会感到孤单。你跳跃在溪流中，每一次跃出水面，都是为了给某个生命带去快乐。',
+                wisdom: '森林箴言：你的存在，就是对他人的礼物。',
+                traitMatch: { empathy: 3, courage: 2, exploration: 1, independence: 1 }
+            },
+            '狐狸': {
+                emoji: '🦊',
+                name: '狐狸',
+                nameEn: 'Fox',
+                story: '你成为了森林中最清醒的观察者。你总是站在最合适的位置，用最冷静的目光审视一切。你不会被表象迷惑，总能一眼看穿本质。其他动物来向你寻求建议，而你给出的答案，总是精准而深刻。',
+                wisdom: '森林箴言：真正的智慧，是看透而不说透。',
+                traitMatch: { independence: 3, exploration: 2, courage: 1, empathy: 1 }
+            },
+            '熊猫': {
+                emoji: '🐼',
+                name: '熊猫',
+                nameEn: 'Panda',
+                story: '你找到了一片竹林，开始了最简单却最满足的生活。你不需要追逐，不需要争斗，只需要手中的竹子和眼前的阳光。其他动物被你的从容感染，发现原来幸福可以如此简单。你用黑白两色，诠释了生命的平衡。',
+                wisdom: '森林箴言：简单，是最高的境界。',
+                traitMatch: { independence: 2, empathy: 2, exploration: 1, courage: 1 }
+            },
+            '鲸鱼': {
+                emoji: '🐋',
+                name: '鲸鱼',
+                nameEn: 'Whale',
+                story: '你潜入了森林最深处的地下湖泊。那里没有光，却有你最丰富的内心世界。你用低沉的歌声与远方的同伴交流，那些懂得你频率的灵魂，会穿越黑暗找到你。你证明了：最深的孤独，往往孕育着最丰富的灵魂。',
+                wisdom: '森林箴言：在孤独中歌唱，懂你的人自然会听见。',
+                traitMatch: { independence: 3, exploration: 2, empathy: 1, courage: 1 }
+            },
+            '独角兽': {
+                emoji: '🦄',
+                name: '独角兽',
+                nameEn: 'Unicorn',
+                story: '你成为了森林传说中的存在。你身上散发着淡淡的光芒，那是理想主义者的圣光。你不属于任何已知的类别，你的存在本身就是一种奇迹。其他动物仰望你，而你只是微笑：每个坚持做自己的灵魂，都是独角兽。',
+                wisdom: '森林箴言：稀有不是因为你特别，而是因为你敢于做自己。',
+                traitMatch: { independence: 3, exploration: 3, courage: 2, empathy: 1 }
+            }
+        };
+
+        // ==================== 状态管理 ====================
+        let currentQuestion = 0;
+        let answers = [];
+
+        // 初始化特质
+        function initTraits() {
+            traits = {
+                exploration: 0,
+                empathy: 0,
+                courage: 0,
+                independence: 0
+            };
+        }
+
+        // ==================== 页面切换 ====================
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        // ==================== 开始测试 ====================
+        function startQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            initTraits();
+            showView('quizView');
+            renderQuestion();
+        }
+
+        // ==================== 渲染题目 ====================
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            
+            // 更新章节标题
+            document.getElementById('chapterTitle').textContent = question.chapter;
+            
+            // 更新进度条
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `${currentQuestion + 1} / ${questions.length}`;
+            
+            // 更新情景描述
+            document.getElementById('scenarioText').textContent = question.scenario;
+            
+            // 更新题目文本
+            document.getElementById('questionText').textContent = question.text;
+            
+            // 渲染选项
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            if (question.isVisual) {
+                // 视觉选择题
+                optionsContainer.className = 'visual-options';
+                question.options.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'visual-option-btn';
+                    btn.innerHTML = `<span>${option.emoji}</span><span style="font-size:12px;color:#C4A574;margin-top:8px">${option.hint}</span>`;
+                    
+                    if (answers[currentQuestion] === index) {
+                        btn.classList.add('selected');
+                    }
+                    
+                    btn.onclick = () => selectOption(index);
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                // 文字选择题
+                optionsContainer.className = 'options-container';
+                question.options.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = option.text;
+                    
+                    if (answers[currentQuestion] === index) {
+                        btn.classList.add('selected');
+                    }
+                    
+                    btn.onclick = () => selectOption(index);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+            
+            // 更新返回按钮状态
+            document.getElementById('backBtn').disabled = currentQuestion === 0;
+        }
+
+        // ==================== 选择选项 ====================
+        function selectOption(optionIndex) {
+            // 如果之前已经答过这道题，需要减去之前的特质值
+            if (answers[currentQuestion] !== undefined) {
+                const prevOption = questions[currentQuestion].options[answers[currentQuestion]];
+                Object.keys(prevOption.traits).forEach(trait => {
+                    traits[trait] -= prevOption.traits[trait];
+                });
+            }
+            
+            // 记录答案
+            answers[currentQuestion] = optionIndex;
+            
+            // 加上新选项的特质值
+            const selectedOption = questions[currentQuestion].options[optionIndex];
+            Object.keys(selectedOption.traits).forEach(trait => {
+                traits[trait] += selectedOption.traits[trait];
+            });
+            
+            // 标记选中状态
+            const buttons = document.querySelectorAll('.option-btn, .visual-option-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            buttons[optionIndex].classList.add('selected');
+            
+            // 延迟进入下一题
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    renderQuestion();
+                } else {
+                    showResult();
+                }
+            }, 300);
+        }
+
+        // ==================== 返回上一题 ====================
+        function goBack() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        // ==================== 特质到动物的映射 ====================
+        function mapTraitsToAnimal() {
+            // 获取特质值
+            const { exploration, empathy, courage, independence } = traits;
+            
+            // 计算特质总和用于判断是否均衡
+            const total = exploration + empathy + courage + independence;
+            const maxTrait = Math.max(exploration, empathy, courage, independence);
+            const minTrait = Math.min(exploration, empathy, courage, independence);
+            
+            // 如果特质值极端均衡（最大值和最小值差距小于3），触发独角兽
+            if (maxTrait - minTrait <= 2 && total >= 15) {
+                return '独角兽';
+            }
+            
+            // 根据最高特质和次高特质组合映射动物
+            const traitValues = [
+                { name: 'exploration', value: exploration },
+                { name: 'empathy', value: empathy },
+                { name: 'courage', value: courage },
+                { name: 'independence', value: independence }
+            ];
+            
+            // 排序获取最高和次高特质
+            traitValues.sort((a, b) => b.value - a.value);
+            const primary = traitValues[0].name;
+            const secondary = traitValues[1].name;
+            
+            // 映射规则
+            const mapping = {
+                // 独立度为主
+                'independence-exploration': independence > 8 ? '鲸鱼' : '猫',
+                'independence-empathy': independence > 8 ? '刺猬' : '猫头鹰',
+                'independence-courage': independence > 8 ? '狐狸' : '树懒',
+                
+                // 探索欲为主
+                'exploration-courage': exploration > 8 ? '孔雀' : '章鱼',
+                'exploration-independence': exploration > 8 ? '独角兽' : '猫',
+                'exploration-empathy': exploration > 8 ? '海豚' : '章鱼',
+                
+                // 共情力为主
+                'empathy-courage': empathy > 8 ? '海豚' : '狐獴',
+                'empathy-exploration': empathy > 8 ? '海豚' : '考拉',
+                'empathy-independence': empathy > 8 ? '熊猫' : '水豚',
+                
+                // 勇气值为主
+                'courage-exploration': courage > 8 ? '狼' : '蜜蜂',
+                'courage-empathy': courage > 8 ? '狼' : '狐獴',
+                'courage-independence': courage > 8 ? '狼' : '蜜蜂'
+            };
+            
+            const key = `${primary}-${secondary}`;
+            return mapping[key] || '水豚'; // 默认返回水豚
+        }
+
+        // ==================== 显示结果 ====================
+        function showResult() {
+            // 根据特质映射动物
+            const resultAnimal = mapTraitsToAnimal();
+            
+            // 渲染结果
+            const animal = animals[resultAnimal];
+            document.getElementById('resultEmoji').textContent = animal.emoji;
+            document.getElementById('resultName').textContent = animal.name;
+            document.getElementById('resultNameEn').textContent = animal.nameEn;
+            document.getElementById('resultStory').textContent = animal.story;
+            document.getElementById('wisdomQuote').textContent = animal.wisdom;
+            
+            // 渲染特质值
+            const traitsContainer = document.getElementById('traitsContainer');
+            const maxTraitValue = 20; // 假设最大可能值
+            const traitNames = {
+                exploration: '🔍 探索欲',
+                empathy: '💚 共情力',
+                courage: '⚡ 勇气值',
+                independence: '🌙 独立度'
+            };
+            
+            traitsContainer.innerHTML = '';
+            Object.keys(traits).forEach(trait => {
+                const percentage = Math.round((traits[trait] / maxTraitValue) * 100);
+                const traitDiv = document.createElement('div');
+                traitDiv.className = 'trait-item';
+                traitDiv.innerHTML = `
+                    <div class="trait-label">${traitNames[trait]}</div>
+                    <div class="trait-bar">
+                        <div class="trait-fill" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="trait-value">${percentage}%</div>
+                `;
+                traitsContainer.appendChild(traitDiv);
+            });
+            
+            showView('resultView');
+        }
+
+        // ==================== 重新测试 ====================
+        function retryQuiz() {
+            createFallingEmojis();
+            
+            setTimeout(() => {
+                startQuiz();
+            }, 500);
+        }
+
+        // ==================== 飘落动画 ====================
+        function createFallingEmojis() {
+            const emojis = ['🌙', '🦊', '🐺', '🦉', '🌲', '⭐', '✨', '🌿', '💫', '🌟'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'falling-emoji';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    emoji.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(emoji);
+                    
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+
+        // ==================== 分享结果 ====================
+        function shareResult() {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = '截图分享你的灵魂觉醒故事吧！';
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
